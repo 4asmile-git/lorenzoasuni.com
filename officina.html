@@ -371,6 +371,7 @@ h3, .indice2 h2, .calc-indice strong, .materiali strong { line-height: 1.15; }
 .diario a { font-size: 19px; }
 .c-main b { font-family: var(--display); }
 </style>
+<style>.famiglie{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg,var(--carta))}.famiglie button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2,#fff);color:var(--text,var(--ink));font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}.famiglie button span{font-weight:400;font-size:12.5px;opacity:.7}.famiglie button:hover{border-color:var(--text,var(--ink))}.famiglie button[aria-pressed="true"]{background:var(--text,var(--ink));color:var(--bg,var(--carta));border-color:var(--text,var(--ink))}.famiglie-nota{font-size:13.5px;color:var(--muted);margin:0 0 6px;min-height:1.2em}.scaffale-testa[hidden],.materiali-wrap[hidden]{display:none}</style>
 </head>
 <body data-iscrizione-sempre>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -399,19 +400,20 @@ h3, .indice2 h2, .calc-indice strong, .materiali strong { line-height: 1.15; }
   <p class="isc-fatto" aria-live="polite"></p>
 </div>
   </div></section>
-  <div class="wrap scaffale-testa" id="scaffale-guida"><h2>Per chi guida l'azienda</h2><p class="nota">Conti per cui un CEO ha i dati, o li ottiene con una domanda sola.</p></div>
-  <section class="blocco" id="calc-funnel"><div class="wrap"><h3>Funnel a ritroso</h3><p class="domanda">Quanti meeting servono per il fatturato che vuoi, e da quando devono partire se il ciclo di vendita è lungo. Questo conto è aperto a tutti.</p><div class="calc2" data-calc="funnel" data-stima></div></div></section>
-  <section class="blocco" id="calc-cac"><div class="wrap"><h3>CAC completo</h3><p class="domanda">Quanto ti costa davvero un cliente nuovo, con persone, strumenti e provvigioni, e in quanti mesi lo ripaghi.</p><div class="calc2" data-calc="cac"></div></div></section>
-  <section class="blocco" id="calc-sconto"><div class="wrap"><h3>Sconto contro volume</h3><p class="domanda">Quanti contratti in più servono per pagare uno sconto, e quando non bastano mai.</p><div class="calc2" data-calc="sconto"></div></div></section>
-  <section class="blocco" id="calc-capacita"><div class="wrap"><h3>Capacità e ramp dei venditori</h3><p class="domanda">Quanti venditori servono per l'obiettivo, contando i mesi in cui un nuovo assunto non rende ancora.</p><div class="calc2" data-calc="capacita"></div></div></section>
-  <section class="blocco" id="calc-provvigioni"><div class="wrap"><h3>Piano provvigioni</h3><p class="domanda">Quanto costa un venditore al 50, al 100 e al 150% della quota, e quanto margine resta.</p><div class="calc2" data-calc="provvigioni"></div></div></section>
-  <section class="blocco" id="calc-copertura"><div class="wrap"><h3>Copertura di pipeline</h3><p class="domanda">La pipeline aperta basta per chiudere l'obiettivo, con il win rate che hai davvero?</p><div class="calc2" data-calc="copertura"></div></div></section>
-  <section class="blocco" id="calc-sensibilita"><div class="wrap"><h3>Quale tasso sposta di più</h3><p class="domanda">Quanti euro vale un punto in più su ogni tasso del funnel.</p><div class="calc2" data-calc="sensibilita"></div></div></section>
+  <div class="wrap"><div class="famiglie" role="group" aria-label="Filtra i conti per famiglia"><button type="button" data-fam="tutte" aria-pressed="true">Tutti<span>10</span></button><button type="button" data-fam="pipeline" aria-pressed="false">Pipeline<span>5</span></button><button type="button" data-fam="costi" aria-pressed="false">Costi<span>3</span></button><button type="button" data-fam="persone" aria-pressed="false">Persone<span>2</span></button></div><p class="famiglie-nota" aria-live="polite"></p></div>
+<div class="wrap scaffale-testa" id="scaffale-guida"><h2>Per chi guida l'azienda</h2><p class="nota">Conti per cui un CEO ha i dati, o li ottiene con una domanda sola.</p></div>
+  <section class="blocco famiglia" id="calc-funnel" data-fam="pipeline"><div class="wrap"><h3>Funnel a ritroso</h3><p class="domanda">Quanti meeting servono per il fatturato che vuoi, e da quando devono partire se il ciclo di vendita è lungo. Questo conto è aperto a tutti.</p><div class="calc2" data-calc="funnel" data-stima></div></div></section>
+  <section class="blocco famiglia" id="calc-cac" data-fam="costi"><div class="wrap"><h3>CAC completo</h3><p class="domanda">Quanto ti costa davvero un cliente nuovo, con persone, strumenti e provvigioni, e in quanti mesi lo ripaghi.</p><div class="calc2" data-calc="cac"></div></div></section>
+  <section class="blocco famiglia" id="calc-sconto" data-fam="costi"><div class="wrap"><h3>Sconto contro volume</h3><p class="domanda">Quanti contratti in più servono per pagare uno sconto, e quando non bastano mai.</p><div class="calc2" data-calc="sconto"></div></div></section>
+  <section class="blocco famiglia" id="calc-capacita" data-fam="persone"><div class="wrap"><h3>Capacità e ramp dei venditori</h3><p class="domanda">Quanti venditori servono per l'obiettivo, contando i mesi in cui un nuovo assunto non rende ancora.</p><div class="calc2" data-calc="capacita"></div></div></section>
+  <section class="blocco famiglia" id="calc-provvigioni" data-fam="persone"><div class="wrap"><h3>Piano provvigioni</h3><p class="domanda">Quanto costa un venditore al 50, al 100 e al 150% della quota, e quanto margine resta.</p><div class="calc2" data-calc="provvigioni"></div></div></section>
+  <section class="blocco famiglia" id="calc-copertura" data-fam="pipeline"><div class="wrap"><h3>Copertura di pipeline</h3><p class="domanda">La pipeline aperta basta per chiudere l'obiettivo, con il win rate che hai davvero?</p><div class="calc2" data-calc="copertura"></div></div></section>
+  <section class="blocco famiglia" id="calc-sensibilita" data-fam="pipeline"><div class="wrap"><h3>Quale tasso sposta di più</h3><p class="domanda">Quanti euro vale un punto in più su ogni tasso del funnel.</p><div class="calc2" data-calc="sensibilita"></div></div></section>
   <div class="wrap"><h3 style="margin-top:34px">Materiali per chi guida l&#39;azienda</h3><ul class="materiali"><li><a href="materiali/autotest.html"><strong>Le dieci domande</strong><span>Marketing e vendite lavorano sugli stessi numeri? Senza iscrizione.</span></a></li><li><a href="materiali/dizionario.html"><strong>Dizionario</strong><span>Le parole dei conti, con la formula. Senza iscrizione.</span></a></li><li><a href="materiali/accordo-lead.html"><strong>Accordo marketing e vendite</strong><span>Quando un lead è pronto da passare alle vendite.</span></a></li><li><a href="materiali/revisione-settimanale.html"><strong>Revisione settimanale</strong><span>L'ordine del giorno della riunione, in 45 minuti.</span></a></li></ul></div>
   <div class="wrap scaffale-testa" id="scaffale-vendite"><h2>Per chi gestisce le vendite</h2><p class="nota">Conti che chiedono dati di chi lavora ogni giorno su chiamate, meeting e campagne.</p></div>
-  <section class="blocco" id="calc-bdr"><div class="wrap"><h3>Chiamate al giorno del BDR</h3><p class="domanda">Il BDR è chi fa le chiamate per fissare i meeting. Parti dai meeting che vuoi e risali alle chiamate.</p><div class="calc2" data-calc="bdr"></div></div></section>
-  <section class="blocco" id="calc-noShow"><div class="wrap"><h3>Costo dei no-show e dei lead richiamati tardi</h3><p class="domanda">Quanto fatturato perdi con i meeting che saltano e con i lead richiamati tardi. I tassi del tempo di risposta li metti tu: non esiste una curva valida per tutti.</p><div class="calc2" data-calc="noShow"></div></div></section>
-  <section class="blocco" id="calc-budgetPaid"><div class="wrap"><h3>Budget paid a ritroso</h3><p class="domanda">Quanto spendere in campagne per i clienti che vuoi, e quanto costa ogni passaggio del funnel.</p><div class="calc2" data-calc="budgetPaid"></div></div></section>
+  <section class="blocco famiglia" id="calc-bdr" data-fam="pipeline"><div class="wrap"><h3>Chiamate al giorno del BDR</h3><p class="domanda">Il BDR è chi fa le chiamate per fissare i meeting. Parti dai meeting che vuoi e risali alle chiamate.</p><div class="calc2" data-calc="bdr"></div></div></section>
+  <section class="blocco famiglia" id="calc-noShow" data-fam="pipeline"><div class="wrap"><h3>Costo dei no-show e dei lead richiamati tardi</h3><p class="domanda">Quanto fatturato perdi con i meeting che saltano e con i lead richiamati tardi. I tassi del tempo di risposta li metti tu: non esiste una curva valida per tutti.</p><div class="calc2" data-calc="noShow"></div></div></section>
+  <section class="blocco famiglia" id="calc-budgetPaid" data-fam="costi"><div class="wrap"><h3>Budget paid a ritroso</h3><p class="domanda">Quanto spendere in campagne per i clienti che vuoi, e quanto costa ogni passaggio del funnel.</p><div class="calc2" data-calc="budgetPaid"></div></div></section>
   <div class="wrap"><h3 style="margin-top:34px">Materiali per chi gestisce le vendite</h3><ul class="materiali"><li><a href="materiali/fasi-pipeline.html"><strong>Fasi di pipeline</strong><span>Cosa deve essere vero per passare alla fase dopo.</span></a></li><li><a href="materiali/motivi-perdita.html"><strong>Motivi di perdita</strong><span>Un elenco chiuso, uno per contratto perso.</span></a></li><li><a href="materiali/scheda-bdr.html"><strong>Scheda del BDR</strong><span>Ritmi, numeri di lavoro e dieci domande sul cold calling.</span></a></li></ul></div>
   <section id="foglio"><div class="wrap">
     <div class="foglio">
@@ -1118,6 +1120,27 @@ h3, .indice2 h2, .calc-indice strong, .materiali strong { line-height: 1.15; }
   window.OFFICINA = { PRIMO_CONTO_LIBERO: PRIMO_CONTO_LIBERO, CALC: CALC, analizza: analizza, aggiorna: aggiorna, montati: montati };
 })();
 
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.famiglie');if(!bar)return;
+  var bottoni=[].slice.call(bar.querySelectorAll('button')),nota=document.querySelector('.famiglie-nota');
+  var blocchi=[].slice.call(document.querySelectorAll('.blocco.famiglia'));
+  var NOMI={pipeline:'di pipeline',costi:'sui costi',persone:'sulle persone'};
+  function scegli(f){
+    bottoni.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fam===f))});
+    var visti=0;blocchi.forEach(function(s){var on=f==='tutte'||s.dataset.fam===f;s.hidden=!on;if(on)visti++});
+    /* gli scaffali senza conti visibili spariscono, i materiali si vedono solo con "Tutti" */
+    [].slice.call(document.querySelectorAll('.scaffale-testa')).forEach(function(h){
+      var dentro=[],n=h.nextElementSibling;while(n&&!n.classList.contains('scaffale-testa')&&n.id!=='foglio'){dentro.push(n);n=n.nextElementSibling}
+      var pieno=dentro.some(function(x){return x.classList.contains('famiglia')&&!x.hidden});h.hidden=!pieno;
+      dentro.forEach(function(x){if(!x.classList.contains('famiglia'))x.hidden=f!=='tutte'})});
+    nota.textContent=f==='tutte'?'':visti+(visti===1?' conto ':' conti ')+NOMI[f]+'.';
+    try{history.replaceState(null,'',f==='tutte'?location.pathname:'#'+f)}catch(e){}}
+  bottoni.forEach(function(b){b.addEventListener('click',function(){scegli(b.dataset.fam)})});
+  function daIndirizzo(){var h=(location.hash||'').slice(1);if(NOMI[h])scegli(h)}
+  daIndirizzo();addEventListener('hashchange',daIndirizzo);
+})();
 </script>
 </body>
 </html>

@@ -265,6 +265,24 @@ a{color:inherit}
 @media (max-width:860px){.tavola{grid-template-columns:1fr}.ventaglio{height:380px}.wrap{padding:0 18px}}
 /* Acqua (02/12): blu notte, corallo e crema; le parole accese restano blu notte con una sottolineatura corallo */
 [data-tema="acqua"] .apertura h1 span{text-decoration:underline;text-decoration-color:var(--giallo);text-decoration-thickness:.1em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+/* radar (02/12, Lorenzo: "le card non scrollano", "preview più accattivanti", "vista più smooth") */
+.nastro-palco{position:relative;user-select:none;-webkit-user-select:none}
+.caso figure .anteprima{position:absolute;inset:0;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--bg3)}
+.caso figure:has(img) .anteprima{background:none;justify-content:flex-end}.caso figure:has(img) .ant-testa{background:var(--bg2);border:1px solid var(--line2);padding:8px 10px}.caso figure img{object-position:50% 0}
+.ant-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.ant-tag{border:1px solid var(--line2);padding:3px 9px;background:color-mix(in srgb,var(--bg2) 70%,transparent);color:var(--ink)}
+.ant-voto{display:flex;gap:4px}
+.ant-voto i{width:7px;height:7px;border-radius:50%;border:1px solid var(--line2)}
+.ant-voto i.on{background:var(--ink);border-color:var(--ink)}
+.ant-barre{margin-top:auto;display:grid;gap:14px}
+.ant-riga{display:grid;grid-template-columns:44px 1fr 86px;align-items:end;gap:12px;font-size:13px;color:var(--muted)}
+.ant-corsia{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.ant-barra{position:absolute;left:0;bottom:0;height:100%;width:var(--w);transform-origin:0 50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ant-riga.dopo .ant-barra{background:var(--giallo)}
+.ant-v{white-space:nowrap;font:600 22px/1 var(--num);color:var(--ink);letter-spacing:-.02em;text-align:right}
+.ant-riga.dopo .ant-v{font-size:28px}
+.ant-grande{margin:auto 0 0;font:700 clamp(52px,6vw,72px)/1 var(--titoli);letter-spacing:-.05em;color:var(--acc-t)}
+.ant-grande small{display:block;font:400 13px var(--titoli);letter-spacing:0;color:var(--muted);margin-top:8px}
 /* il nastro e il ventaglio escono di lato: la sezione li taglia, la pagina non scorre in orizzontale (clip non rompe lo sticky della rotta) */
 main .sez{overflow-x:clip}
 /* ---- sezioni portate dalla home di prima (02/12): stesse parole, disegno della prova ---- */
@@ -444,16 +462,16 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
     <div><b data-to="19">19</b><span>letti a fondo</span></div>
     <div><b data-to="2">2</b><span>tenuti per il sito</span></div>
   </div>
-  <div class="nastro" id="nastro" role="list" aria-label="Casi del radar">
+  <div class="nastro-palco"><div class="nastro" id="nastro" role="list" aria-label="Casi del radar">
     <article class="caso" role="listitem"><figure><span class="solo-testo">6-10%</span></figure><div class="corpo"><div class="meta mono"><span>Liste e outbound</span><span>Dichiarato · 1 dicembre</span></div><div class="num">Dal 1-2% al 6-10%</div><h3>Un messaggio scritto per il singolo contatto, con gli stessi SDR</h3><p class="nota">Risposte all'outbound dichiarate dal CRO di Databricks, senza periodo né campione.</p><span class="voto"><b>7</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><span class="solo-testo">-62%</span></figure><div class="corpo"><div class="meta mono"><span>CRM e pipeline</span><span>Dichiarato · 1 dicembre</span></div><div class="num">-62%</div><h3>Una pipeline sola al posto di fogli e CRM interno</h3><p class="nota">Ciclo di vendita dichiarato sulla pagina del vendor, senza baseline né periodo.</p><span class="voto"><b>5</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><span class="solo-testo">70%</span></figure><div class="corpo"><div class="meta mono"><span>CRM e pipeline</span><span>Dichiarato · 14 novembre</span></div><div class="num">Dal 20% al 70%</div><h3>Prima del rinnovo, un deck con i risultati dell'account</h3><p class="nota">Rinnovi degli sponsor da 100.000 $ in su, con l'agente attivo da circa 11 mesi.</p><span class="voto"><b>5</b>/10</span></div></article>
-    <article class="caso" role="listitem"><figure><img src="esempi-img/RG-20261114-02-mini.webp" alt=""></figure><div class="corpo"><div class="meta mono"><span>Competitive intelligence</span><span>Dichiarato · 14 novembre</span></div><div class="num">+52%</div><h3>Il win-loss parte da un foglio Excel</h3><p class="nota">Win rate dichiarato dopo il programma, senza baseline né periodo.</p><span class="voto"><b>5</b>/10</span></div></article>
+    <article class="caso" role="listitem"><figure><!-- 02/12: screenshot a striscia, illeggibile in piccolo; qui le barre, lo screenshot resta in Esempi --></figure><div class="corpo"><div class="meta mono"><span>Competitive intelligence</span><span>Dichiarato · 14 novembre</span></div><div class="num">+52%</div><h3>Il win-loss parte da un foglio Excel</h3><p class="nota">Win rate dichiarato dopo il programma, senza baseline né periodo.</p><span class="voto"><b>5</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><img src="esempi-img/RG-20261108-01-mini.webp" alt=""></figure><div class="corpo"><div class="meta mono"><span>Paid Meta e Google</span><span>Visto · 8 novembre</span></div><div class="num">0,37% contro 1,17%</div><h3>Su ChatGPT una visita pagata converte un terzo di una da Google</h3><p class="nota">Conversione della visita da un annuncio ChatGPT e da Google Search, sugli stessi 1.898 negozi online.</p><span class="voto"><b>10</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><img src="esempi-img/RG-20261108-02-mini.webp" alt=""></figure><div class="corpo"><div class="meta mono"><span>Cold calling e BDR</span><span>Dichiarato · 8 novembre</span></div><div class="num">Da 10 a 1</div><h3>Un agente sulla qualifica dei lead: da dieci persone a una in sei settimane</h3><p class="nota">Persone sullo smistamento dei lead in ingresso, sei settimane dopo il lancio dell'agente.</p><span class="voto"><b>9</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><span class="solo-testo">80 M$</span></figure><div class="corpo"><div class="meta mono"><span>LinkedIn e newsletter</span><span>Dichiarato · 8 novembre</span></div><div class="num">80 milioni $</div><h3>Un founder, nessun round, venduta a Wix sei mesi dopo il lancio</h3><p class="nota">Prezzo iniziale in contanti più earn-out fino al 2029, dal comunicato di Wix letto in copia.</p><span class="voto"><b>7</b>/10</span></div></article>
     <article class="caso" role="listitem"><figure><img src="esempi-img/RG-20261108-03-mini.webp" alt=""></figure><div class="corpo"><div class="meta mono"><span>Archivio del radar</span><span>Dall'8 novembre</span></div><div class="num">Tutti i 10 casi</div><h3>Le campagne passate dal radar, ognuna con il suo numero e il voto</h3><p class="nota">Filtri per canale e per tipo di prova.</p><a class="voto" href="esempi.html">Vai agli esempi</a></div></article>
-  </div>
+  </div></div>
   <div class="guida"><span class="mono" id="conta">1 di 8</span><div class="frecce"><button type="button" id="prec" aria-label="Caso precedente">‹</button><button type="button" id="succ" aria-label="Caso successivo">›</button></div></div>
   <div class="binari"><i id="binario"></i></div>
 </div></section>
@@ -678,25 +696,57 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
 
   /* ---------------- il radar da trascinare ---------------- */
   var nas=$('#nastro'),casi=[].slice.call(nas.children),pos=0,meta=0,vel=0,presa=false,x0=0,p0=0,ult=0,tUlt=0,idx=0;
-  function passo(){return casi[0].getBoundingClientRect().width+24}
-  function limiti(){return [-(casi.length-1)*passo(),0]}
+
+  /* anteprime delle card: categoria, voto in pallini e, se il numero è un prima e dopo, due barre che si allungano
+     quando la card arriva al centro; le card con il ritaglio della fonte tengono l'immagine sotto */
+  function cifra(t){return parseFloat(String(t).replace(/\./g,'').replace(',','.'))}
+  var barreCard=[];
+  casi.forEach(function(el,i){var fig=el.querySelector('figure'),num=(el.querySelector('.num')||{}).textContent||'',tag=(el.querySelector('.meta span')||{}).textContent||'',
+      vb=el.querySelector('.voto b'),voto=vb?parseInt(vb.textContent,10):0,img=fig.querySelector('img');
+    var a=document.createElement('div');a.className='anteprima';a.setAttribute('aria-hidden','true');
+    var pall='';for(var k=1;k<=10;k++)pall+='<i'+(k<=voto?' class="on"':'')+'></i>';
+    a.innerHTML='<div class="ant-testa"><span class="ant-tag">'+tag+'</span>'+(voto?'<span class="ant-voto" title="voto '+voto+'/10">'+pall+'</span>':'')+'</div>';
+    var m=/Dal\s+([\d.,]+)(?:-([\d.,]+))?\s*(%|M\$|M€|\$|€)?\s+al\s+([\d.,]+)(?:-([\d.,]+))?\s*(%|M\$|M€|\$|€)?/i.exec(num),
+        d=/^\s*([+\-−])\s*([\d.,]+)\s*%\s*$/.exec(num),prima,dopo,tp,td;
+    if(m){prima=cifra(m[2]||m[1]);dopo=cifra(m[5]||m[4]);var u=m[6]||m[3]||'';tp=m[1]+(m[2]?'-'+m[2]:'')+u;td=m[4]+(m[5]?'-'+m[5]:'')+u}
+    else if(d){var x=cifra(d[2]),giu=d[1]!=='+';prima=100;dopo=giu?100-x:100+x;tp='base';td=(giu?'−':'+')+d[2]+'%'}
+    if(prima>0&&dopo>0&&!img){var mx=Math.max(prima,dopo);
+      a.innerHTML+='<div class="ant-barre"><div class="ant-riga"><span>prima</span><div class="ant-corsia"><span class="ant-barra" style="--w:'+(prima/mx*100).toFixed(1)+'%"></span></div><span class="ant-v">'+tp+'</span></div>'+
+        '<div class="ant-riga dopo"><span>dopo</span><div class="ant-corsia"><span class="ant-barra" style="--w:'+(dopo/mx*100).toFixed(1)+'%"></span></div><span class="ant-v">'+td+'</span></div></div>';
+      barreCard[i]=a}
+    else if(!img){var gr=fig.querySelector('.solo-testo');a.innerHTML+='<p class="ant-grande">'+(gr?gr.textContent:num)+'<small>'+(el.querySelector('h3')||{}).textContent+'</small></p>'}
+    var vecchio=fig.querySelector('.solo-testo');if(vecchio)vecchio.remove();fig.appendChild(a)});
+  var crescite={};
+  function cresci(i){if(crescite[i]||!barreCard[i])return;crescite[i]=1;var bb=barreCard[i].querySelectorAll('.ant-barra');
+    if(M&&!calmo)[].forEach.call(bb,function(b,j){M.animate(b,{transform:['scaleX(0)','scaleX(1)']},{type:M.spring,bounce:.25,duration:.9,delay:.15+j*.18})})}
+  if(M&&!calmo)[].forEach.call(document.querySelectorAll('.ant-barra'),function(b){b.style.transform='scaleX(0)'});
+  function passo(){return casi[0].offsetWidth+24}
+  /* 02/12: la card attiva sta al centro del palco, non al bordo sinistro (prima e ultima comprese) */
+  function off(){return (nas.parentNode.clientWidth-casi[0].offsetWidth)/2}
+  function limiti(){return [off()-(casi.length-1)*passo(),off()]}
   function posa(){nas.style.transform='translate3d('+pos+'px,0,0)';var c=nas.parentNode.getBoundingClientRect().left+nas.parentNode.clientWidth/2;
     casi.forEach(function(el,i){var b=el.getBoundingClientRect(),d=(b.left+b.width/2-c)/b.width,ad=Math.min(1.6,Math.abs(d));
       el.style.transform='perspective(1100px) rotateY('+(-d*9).toFixed(2)+'deg) scale('+(1-ad*.06).toFixed(3)+')';el.style.opacity=(1-ad*.35).toFixed(3);
       var im=el.querySelector('img');if(im)im.style.transform='scale(1.06) translateX('+(d*-18).toFixed(1)+'px)'});
-    idx=Math.round(-pos/passo());$('#conta').textContent=(chiudi(idx,0,casi.length-1)+1)+' di '+casi.length;
-    $('#binario').style.transform='translateX('+(chiudi(-pos/passo(),0,casi.length-1)/(casi.length-1)*233)+'%)'}
-  function vai(i){var l=limiti();meta=chiudi(-i*passo(),l[0],l[1]);if(calmo){pos=meta;posa();return}
+    idx=Math.round((off()-pos)/passo());$('#conta').textContent=(chiudi(idx,0,casi.length-1)+1)+' di '+casi.length;
+    $('#binario').style.transform='translateX('+(chiudi((off()-pos)/passo(),0,casi.length-1)/(casi.length-1)*233)+'%)'}
+  var dest=0;function vai(i){dest=chiudi(i,0,casi.length-1);var l=limiti();meta=chiudi(off()-i*passo(),l[0],l[1]);if(calmo){pos=meta;posa();return}
     molla(pos,meta)}
-  var mollaId=0;function molla(da,a){var id=++mollaId,x=da,v=vel*16,k=170,c=22;(function f(){if(id!==mollaId)return;var acc2=-k*(x-a)-c*v;v+=acc2/60;x+=v/60;pos=x;posa();if(Math.abs(v)>.5||Math.abs(x-a)>.5)requestAnimationFrame(f);else{pos=a;posa()}})()}
-  nas.addEventListener('pointerdown',function(e){presa=true;mollaId++;nas.classList.add('presa');x0=e.clientX;p0=pos;ult=e.clientX;tUlt=performance.now();vel=0;nas.setPointerCapture(e.pointerId)});
+  var mollaId=0;function molla(da,a){var id=++mollaId,x=da,v=vel*400,k=170,c=22,tp=performance.now();(function f(t){if(id!==mollaId)return;t=t||performance.now();var dt=Math.min(.05,Math.max(.001,(t-tp)/1000));tp=t;for(var n=Math.ceil(dt/.008),h=dt/n;n--;){v+=(-k*(x-a)-c*v)*h;x+=v*h}pos=x;posa();if(Math.abs(v)>30||Math.abs(x-a)>.5)requestAnimationFrame(f);else{pos=a;posa()}})()}
+  var mosso=0;nas.addEventListener('pointerdown',function(e){presa=true;mosso=0;mollaId++;nas.classList.add('presa');x0=e.clientX;p0=pos;ult=e.clientX;tUlt=performance.now();vel=0;nas.setPointerCapture(e.pointerId)});
   nas.addEventListener('pointermove',function(e){if(!presa)return;var l=limiti(),n=p0+(e.clientX-x0);if(n>l[1])n=l[1]+(n-l[1])*.35;if(n<l[0])n=l[0]+(n-l[0])*.35;pos=n;
-    var t=performance.now();vel=(e.clientX-ult)/Math.max(1,t-tUlt);ult=e.clientX;tUlt=t;posa()});
-  function lascia(){if(!presa)return;presa=false;nas.classList.remove('presa');var proiez=pos+vel*260;vai(Math.round(-proiez/passo()))}
+    mosso=Math.max(mosso,Math.abs(e.clientX-x0));var t=performance.now();vel=(e.clientX-ult)/Math.max(1,t-tUlt);ult=e.clientX;tUlt=t;posa()});
+  function lascia(e){if(!presa)return;presa=false;nas.classList.remove('presa');
+    if(mosso<6&&e&&e.type==='pointerup'){var c=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x.classList&&x.classList.contains('caso')})[0],ci=casi.indexOf(c);vel=0;vai(ci>=0?ci:idx);return}
+    var proiez=pos+vel*260;vai(Math.round((off()-proiez)/passo()))}
+  /* trackpad e rotella in orizzontale (o con Maiusc): il nastro segue il dito e si ferma sulla card più vicina */
+  var tRot=0;nas.parentNode.addEventListener('wheel',function(e){var dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx)return;e.preventDefault();
+    mollaId++;var l=limiti();pos=chiudi(pos-dx,l[0]-80,l[1]+80);posa();clearTimeout(tRot);tRot=setTimeout(function(){vel=0;vai(Math.round((off()-pos)/passo()))},120)},{passive:false});
   nas.addEventListener('pointerup',lascia);nas.addEventListener('pointercancel',lascia);
-  $('#prec').addEventListener('click',function(){vel=0;vai(idx-1)});$('#succ').addEventListener('click',function(){vel=0;vai(idx+1)});
-  addEventListener('keydown',function(e){var r=nas.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight'){vel=0;vai(idx+1)}if(e.key==='ArrowLeft'){vel=0;vai(idx-1)}});
-  addEventListener('resize',function(){pos=chiudi(-idx*passo(),limiti()[0],0);posa()});posa();
+  $('#prec').addEventListener('click',function(){vel=0;vai(dest-1)});$('#succ').addEventListener('click',function(){vel=0;vai(dest+1)});
+  addEventListener('keydown',function(e){var r=nas.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight'){vel=0;vai(dest+1)}if(e.key==='ArrowLeft'){vel=0;vai(dest-1)}});
+  addEventListener('resize',function(){var l=limiti();pos=chiudi(off()-idx*passo(),l[0],l[1]);posa()});pos=off();posa();
+  if(M&&!calmo)M.inView(nas,function(){casi.forEach(function(c,i){setTimeout(function(){cresci(i)},i*140)})},{amount:.4});else [].forEach.call(document.querySelectorAll('.ant-barra'),function(b){b.style.transform='none'});
 
   /* ---------------- le copertine a ventaglio ---------------- */
   var cop=[].slice.call(document.querySelectorAll('.copertina')),aperto=false;
@@ -745,7 +795,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
       M.inView(g,function(){M.animate(figli,{opacity:[0,1]},{duration:.45,ease:'ease-out',delay:M.stagger(.08)});
         M.animate(figli,{transform:['translateY(38px)','none']},{type:M.spring,bounce:.3,duration:.8,delay:M.stagger(.08)}).finished.then(function(){figli.forEach(function(f){f.style.transform=''})})},VIS)})});
     /* il palco del conto e il nastro salgono e si raddrizzano entrando */
-    tutti('.palco, .nastro').forEach(function(el){M.scroll(M.animate(el,{transform:['perspective(1400px) rotateX(8deg) translateY(40px) scale(.96)','perspective(1400px) rotateX(0deg) translateY(0) scale(1)'],opacity:[.4,1]},{ease:'linear'}),{target:el,offset:['start end','start 0.55']})});
+    tutti('.palco, .nastro-palco').forEach(function(el){M.scroll(M.animate(el,{transform:['perspective(1400px) rotateX(8deg) translateY(40px) scale(.96)','perspective(1400px) rotateX(0deg) translateY(0) scale(1)'],opacity:[.4,1]},{ease:'linear'}),{target:el,offset:['start end','start 0.55']})});
     /* la foto si scopre dal basso entrando */
     tutti('.n-foto').forEach(function(f){var im=f.querySelector('img');
       if(sotto(f)){f.style.clipPath='inset(100% 0 0 0)';M.inView(f,function(){M.animate(f,{clipPath:['inset(100% 0 0 0)','inset(0% 0 0 0)']},{duration:1.1,ease:CURVA})},VIS)}});

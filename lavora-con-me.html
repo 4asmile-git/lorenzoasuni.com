@@ -261,6 +261,24 @@ a{color:inherit}
 @media (max-width:860px){.tavola{grid-template-columns:1fr}.ventaglio{height:380px}.wrap{padding:0 18px}}
 /* Acqua (02/12): blu notte, corallo e crema; le parole accese restano blu notte con una sottolineatura corallo */
 [data-tema="acqua"] .apertura h1 span{text-decoration:underline;text-decoration-color:var(--giallo);text-decoration-thickness:.1em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+/* radar (02/12, Lorenzo: "le card non scrollano", "preview più accattivanti", "vista più smooth") */
+.nastro-palco{position:relative;user-select:none;-webkit-user-select:none}
+.caso figure .anteprima{position:absolute;inset:0;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--bg3)}
+.caso figure:has(img) .anteprima{background:none;justify-content:flex-end}.caso figure:has(img) .ant-testa{background:var(--bg2);border:1px solid var(--line2);padding:8px 10px}.caso figure img{object-position:50% 0}
+.ant-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.ant-tag{border:1px solid var(--line2);padding:3px 9px;background:color-mix(in srgb,var(--bg2) 70%,transparent);color:var(--ink)}
+.ant-voto{display:flex;gap:4px}
+.ant-voto i{width:7px;height:7px;border-radius:50%;border:1px solid var(--line2)}
+.ant-voto i.on{background:var(--ink);border-color:var(--ink)}
+.ant-barre{margin-top:auto;display:grid;gap:14px}
+.ant-riga{display:grid;grid-template-columns:44px 1fr 86px;align-items:end;gap:12px;font-size:13px;color:var(--muted)}
+.ant-corsia{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.ant-barra{position:absolute;left:0;bottom:0;height:100%;width:var(--w);transform-origin:0 50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ant-riga.dopo .ant-barra{background:var(--giallo)}
+.ant-v{white-space:nowrap;font:600 22px/1 var(--num);color:var(--ink);letter-spacing:-.02em;text-align:right}
+.ant-riga.dopo .ant-v{font-size:28px}
+.ant-grande{margin:auto 0 0;font:700 clamp(52px,6vw,72px)/1 var(--titoli);letter-spacing:-.05em;color:var(--acc-t)}
+.ant-grande small{display:block;font:400 13px var(--titoli);letter-spacing:0;color:var(--muted);margin-top:8px}
 /* il nastro e il ventaglio escono di lato: la sezione li taglia, la pagina non scorre in orizzontale (clip non rompe lo sticky della rotta) */
 main .sez{overflow-x:clip}
 /* ---- sezioni portate dalla home di prima (02/12): stesse parole, disegno della prova ---- */

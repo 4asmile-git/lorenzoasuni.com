@@ -184,6 +184,17 @@ a{color:inherit}
 .fila b{display:block;font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .fila .c span{display:block;color:var(--muted);font-size:14px;margin-top:10px;max-width:26ch}
 .fila .fonte{color:var(--dim);margin-top:8px;display:block}
+/* loghi (02/12, Lorenzo: aziende con cui ho collaborato). Loghi dai siti ufficiali (scaricati il 02/12 con l'OK di Lorenzo) in loghi/, resi nel colore del testo con una maschera */
+.loghi .wrap{padding-top:48px;padding-bottom:56px}
+.loghi p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.n-loghi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line)}
+.n-loghi li{min-width:0;display:flex;align-items:center;justify-content:center;height:104px;padding:0 10px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);opacity:.66;transition:opacity .3s}
+.n-loghi li:nth-child(8n+1){border-left:0}
+.n-loghi li:hover{opacity:1}
+.n-loghi .altri{font-weight:500;font-size:15px;color:var(--muted);opacity:1}
+.n-loghi .lg{display:block;height:var(--h,24px);aspect-ratio:var(--r);max-width:100%;background:currentColor;-webkit-mask:var(--logo) no-repeat center/contain;mask:var(--logo) no-repeat center/contain}
+@media (max-width:1100px){.n-loghi{grid-template-columns:repeat(4,minmax(0,1fr))}.n-loghi li:nth-child(8n+1){border-left:1px solid var(--line)}.n-loghi li:nth-child(4n+1){border-left:0}}
+@media (max-width:560px){.loghi .wrap{padding-top:36px;padding-bottom:40px}.n-loghi{grid-template-columns:repeat(2,minmax(0,1fr))}.n-loghi li{height:84px}.n-loghi li:nth-child(4n+1){border-left:1px solid var(--line)}.n-loghi li:nth-child(2n+1){border-left:0}}
 @media (max-width:860px){.fila .wrap{grid-template-columns:1fr 1fr}.fila .c:nth-child(3){border-left:0;padding-left:0}.fila .c{border-top:1px solid var(--line)}}
 
 /* sezioni */
@@ -410,9 +421,13 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
 
 <div class="fila"><div class="wrap">
   <div class="c"><b data-to="323" data-pre="+" data-suf="%">+323%</b><span>crescita media del fatturato nell'anno in cui lavoro con le startup</span><small class="fonte mono">bilanci di esercizio</small></div>
-  <div class="c"><b data-to="35">35</b><span>imprese seguite</span></div>
-  <div class="c"><b data-to="100" data-suf=" M€">100 M€</b><span>raccolti dalle società che ho seguito, dal pre-seed alla Series A</span></div>
+  <div class="c"><b data-to="35">35</b><span>startup e scale up seguite</span></div>
+  <div class="c"><b data-to="100" data-suf=" M€">100 M€</b><span>raccolti dalle società che ho seguito, dal pre-seed al Series A</span></div>
   <div class="c"><b data-to="2011" data-sep="no">2011</b><span>l'anno in cui ho cominciato nel marketing e nel tech</span></div>
+</div></div>
+<div class="loghi"><div class="wrap">
+  <p>Alcune delle aziende con cui ho collaborato.</p>
+  <ul class="n-loghi" aria-label="Aziende con cui ho collaborato"><li><span class="lg" role="img" aria-label="AirHelp" style="--logo:url(loghi/airhelp.svg);--r:117.75/40;--h:30px"></span></li><li><span class="lg" role="img" aria-label="IMI" style="--logo:url(loghi/imi.svg);--r:70/32;--h:28px"></span></li><li><span class="lg" role="img" aria-label="QuoIntelligence" style="--logo:url(loghi/quointelligence.svg);--r:285/29;--h:22px"></span></li><li><span class="lg" role="img" aria-label="Lunii" style="--logo:url(loghi/lunii.svg);--r:99.13/38.25;--h:20px"></span></li><li><span class="lg" role="img" aria-label="Unobravo" style="--logo:url(loghi/unobravo.svg);--r:164/35;--h:24px"></span></li><li><span class="lg" role="img" aria-label="Cup24" style="--logo:url(loghi/cup24.svg);--r:211.63/42.63;--h:24px"></span></li><li><span class="lg" role="img" aria-label="Plannix" style="--logo:url(loghi/plannix.png);--r:302/71;--h:28px"></span></li><li><span class="lg" role="img" aria-label="Iusful" style="--logo:url(loghi/iusful.svg);--r:163.6/31.4;--h:19px"></span></li><li><span class="lg" role="img" aria-label="AmagisTech" style="--logo:url(loghi/amagistech.png);--r:326/116;--h:42px"></span></li><li><span class="lg" role="img" aria-label="Healthy Virtuoso" style="--logo:url(loghi/healthyvirtuoso.svg);--r:107/14.5;--h:15px"></span></li><li><span class="lg" role="img" aria-label="Nais Cybersecurity" style="--logo:url(loghi/nais.svg);--r:118/40;--h:26px"></span></li><li><span class="lg" role="img" aria-label="Ermes AI" style="--logo:url(loghi/ermes.png);--r:384/52;--h:18px"></span></li><li><span class="lg" role="img" aria-label="Learnn" style="--logo:url(loghi/learnn.png);--r:500/122;--h:20px"></span></li><li><span class="lg" role="img" aria-label="BandoSubito" style="--logo:url(loghi/bandosubito.svg);--r:228/39;--h:20px"></span></li><li><span class="lg" role="img" aria-label="Ekore" style="--logo:url(loghi/ekore.svg);--r:581/111;--h:22px"></span></li><li class="altri">e altri 30</li></ul>
 </div></div>
 
 <section class="sez" id="conto" aria-labelledby="t-conto"><div class="wrap">
@@ -525,7 +540,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
     <li><b>2019</b><p>Uno dei primi laboratori di LLM e bot in Europa, fino al 2021.</p></li>
     <li><b>2021</b><p>CMO di Ermes, un'azienda di cybersecurity, fino al 2024. In quegli anni l'azienda chiude un round da 7,5 milioni di euro.</p></li>
     <li><b>2024</b><p>Fractional CMO e RevOps, dentro poche aziende alla volta, tra Italia, Europa e Middle East.</p></li>
-    <li><b>2026</b><p>Il conto di questi anni: 35 aziende seguite, un fatturato che cresce in media del 323% nell'anno in cui ci lavoro e oltre 100 milioni raccolti dal pre-seed alla Series A.</p></li>
+    <li><b>2026</b><p>Il conto di questi anni: 35 startup e scale up seguite, un fatturato che cresce in media del 323% nell'anno in cui ci lavoro e oltre 100 milioni raccolti dal pre-seed al Series A.</p></li>
   </ol>
 </div></section>
 
@@ -790,7 +805,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
       M.inView(el,function(){cols.forEach(function(x,i){var fine='translateY('+(-(10+x[1])*5)+'%)';
         M.animate(x[0],{transform:['translateY(0%)',fine]},{type:M.spring,bounce:.22,duration:1.1+.12*(cols.length-1-i),delay:.09*(cols.length-1-i)}).finished.then(function(){x[0].style.transform=fine})})},VIS)});
     /* gruppi che entrano in fila, dal basso, con una molla */
-    ['.n-tre','.n-usa','.n-liste','.porte'].forEach(function(q){tutti(q).forEach(function(g){var figli=[].slice.call(g.children);if(!figli.length||!sotto(g))return;
+    ['.n-tre','.n-usa','.n-liste','.porte','.n-loghi'].forEach(function(q){tutti(q).forEach(function(g){var figli=[].slice.call(g.children);if(!figli.length||!sotto(g))return;
       figli.forEach(function(f){f.style.opacity='0'});
       M.inView(g,function(){M.animate(figli,{opacity:[0,1]},{duration:.45,ease:'ease-out',delay:M.stagger(.08)});
         M.animate(figli,{transform:['translateY(38px)','none']},{type:M.spring,bounce:.3,duration:.8,delay:M.stagger(.08)}).finished.then(function(){figli.forEach(function(f){f.style.transform=''})})},VIS)})});

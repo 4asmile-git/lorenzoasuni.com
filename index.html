@@ -127,9 +127,9 @@ a{color:inherit}
 .voci a:hover{color:var(--ink)}
 .destra{display:flex;gap:10px;align-items:center}
 .tema{border:1px solid var(--line2);background:transparent;color:var(--ink);height:38px;padding:0 12px;cursor:pointer}
-.bottone{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px;border:1px solid var(--line2);text-decoration:none;color:var(--ink);transition:border-color .2s,background-color .2s}
-.bottone:hover{border-color:var(--ink)}
-.bottone.pieno{background:var(--giallo);border-color:var(--giallo);color:var(--su-acc)}
+.bottone{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg2);font-weight:600;box-shadow:3px 3px 0 var(--ink);transition:box-shadow .18s,background-color .2s,color .2s}
+.bottone:hover{box-shadow:1px 1px 0 var(--ink)}
+.bottone.pieno{background:var(--giallo);border-color:var(--ink);color:var(--su-acc)}
 @media (max-width:860px){.voci{display:none}.destra .bottone{display:none}.testata .wrap{padding:0 18px}}
 
 /* apertura */
@@ -137,15 +137,21 @@ a{color:inherit}
 .apertura canvas{position:absolute;inset:0;width:100%;height:100%}
 .apertura .testo{position:absolute;left:0;right:0;bottom:56px}
 .apertura .wrap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
-.apertura h1{font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px;max-width:14ch}
-.apertura h1 span{color:var(--acc-t)}
+.apertura h1{font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px;max-width:16ch}
+.apertura h1 span{color:var(--acc-t);white-space:nowrap}
+.apertura .fascia{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:7px 16px 7px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg2);font-size:14px;font-weight:500;color:var(--ink)}
+.apertura .fascia b{font-weight:700}
+.apertura .fascia i{width:7px;height:7px;border-radius:50%;background:var(--giallo);flex:none}
+.apertura .fascia{white-space:nowrap;max-width:100%}
+@media (max-width:560px){.apertura .fascia{font-size:12.5px;gap:8px;padding:6px 12px 6px 10px}}
 .apertura .lead{color:var(--muted);max-width:40ch;margin:0;font-size:17px}
-.conto-rapido{display:flex;align-items:stretch;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}
-.conto-rapido label{display:flex;flex-direction:column;justify-content:center;padding:8px 16px;gap:2px}
+.conto-rapido{display:flex;align-items:stretch;gap:6px;padding:6px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg2);box-shadow:4px 4px 0 var(--ink)}
+.conto-rapido label{display:flex;flex-direction:column;justify-content:center;padding:4px 10px 4px 20px;gap:2px}
 .conto-rapido label span{color:var(--dim)}
 .conto-rapido input{background:transparent;border:0;color:var(--ink);font:500 24px var(--num);width:9.5ch;outline:none;padding:0}
 .conto-rapido input:focus-visible{outline:1px solid var(--giallo);outline-offset:4px}
-.conto-rapido button{border:0;background:var(--giallo);color:var(--su-acc);font:600 15px var(--titoli);padding:0 20px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.conto-rapido button{border:1.5px solid var(--ink);border-radius:999px;background:var(--giallo);color:var(--su-acc);font:600 15px var(--titoli);padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background-color .2s}
+.conto-rapido button:hover{background:color-mix(in srgb,var(--giallo) 86%,var(--ink))}
 .nota-a{color:var(--dim);margin-top:10px;text-align:right}
 .scorri{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);color:var(--dim)}
 .etichette{position:absolute;inset:0;pointer-events:none}
@@ -182,7 +188,7 @@ a{color:inherit}
 .fila .c{padding:28px 24px;border-left:1px solid var(--line)}
 .fila .c:first-child{border-left:0;padding-left:0}
 .fila b{display:block;font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.fila .c span{display:block;color:var(--muted);font-size:14px;margin-top:10px;max-width:26ch}
+.fila .c > span{display:block;color:var(--muted);font-size:14px;margin-top:10px;max-width:26ch}
 .fila .fonte{color:var(--dim);margin-top:8px;display:block}
 /* loghi (02/12, Lorenzo: aziende con cui ho collaborato). Loghi dai siti ufficiali (scaricati il 02/12 con l'OK di Lorenzo) in loghi/, resi nel colore del testo con una maschera */
 .loghi .wrap{padding-top:48px;padding-bottom:56px}
@@ -251,8 +257,8 @@ a{color:inherit}
 .caso .voto b{color:var(--ink);font-size:16px}
 .guida{display:flex;justify-content:space-between;align-items:center;color:var(--dim)}
 .guida .frecce{display:flex;gap:8px}
-.guida button{width:42px;height:42px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
-.guida button:hover{border-color:var(--ink)}
+.guida button{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg2);color:var(--ink);cursor:pointer;font-size:18px;box-shadow:2px 2px 0 var(--ink);transition:box-shadow .18s}
+.guida button:hover{box-shadow:0 0 0 var(--ink)}
 .binari{height:2px;background:var(--line);margin-top:14px;position:relative;overflow:hidden}
 .binari i{position:absolute;inset:0 auto 0 0;width:30%;background:var(--giallo)}
 
@@ -405,7 +411,8 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
   </aside>
   <div class="testo"><div class="wrap">
     <div>
-      <h1 id="t-ap">Il fatturato del prossimo trimestre, <span>senza sorprese.</span></h1>
+      <p class="fascia"><i aria-hidden="true"></i><span>Fractional CMO &amp; RevOps per <b>+35</b> startup e scale up</span></p>
+      <h1 id="t-ap">E se il fatturato non fosse più <span>una sorpresa?</span></h1>
       <p class="lead">Lavoro con CEO e founder di aziende B2B tech: metto marketing, vendite e RevOps sugli stessi numeri e costruiamo il motore che porta i contratti. Alla fine sai quanti meeting ti servono e dove oggi si perdono.</p>
     </div>
     <div>
@@ -457,9 +464,9 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
   <div class="n-leggo">
     <p class="n-leggo-t">Come leggo un numero, mio o di altri: tre domande, in quest'ordine.</p>
     <ol class="n-tre">
-      <li><span class="n-i">01</span><h3>Chi lo dice</h3><p>L'ho visto io in un dato aperto o in un documento depositato, o lo dichiara chi l'ha fatto? Il dichiarato pesa meno.</p></li>
-      <li><span class="n-i">02</span><h3>Contro cosa</h3><p>Servono il periodo, il punto di partenza e il costo. Un "+52%" senza la base non dice niente.</p></li>
-      <li><span class="n-i">03</span><h3>Si rifà altrove?</h3><p>Funzionerebbe in un'azienda B2B italiana da 5 a 50 persone, con il suo budget e il suo team?</p></li>
+      <li><span class="n-i">01</span><h3>Chi lo dice</h3><p>Un dato aperto o un documento depositato si può controllare. Il numero dichiarato da chi l'ha fatto si legge con più cautela.</p></li>
+      <li><span class="n-i">02</span><h3>Patate e pere</h3><p>Si confronta solo ciò che è confrontabile: stesso periodo, stessa base di partenza, costo dichiarato. Un "+52%" senza la base mette insieme patate e pere.</p></li>
+      <li><span class="n-i">03</span><h3>Ma se facessimo come loro?</h3><p>Prima di copiare un caso, va provato su un'azienda B2B italiana da 5 a 50 persone, con il suo budget e il suo team. Se lì non regge, resta una bella storia.</p></li>
     </ol>
     <p class="n-leggo-link"><a href="officina.html">Gli altri nove conti, nell'Officina</a><a href="materiali/autotest.html">Le dieci domande</a></p>
   </div>
@@ -673,7 +680,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
   if(calmo)disegna();else requestAnimationFrame(disegna);
 
   /* entrata dell'apertura: il titolo sale riga per riga */
-  if(M&&!calmo){M.animate('.apertura h1, .apertura .lead, .conto-rapido, .nota-a',{opacity:[0,1],transform:['translateY(24px)','none']},{duration:.9,delay:M.stagger(.08,{startDelay:.2}),ease:[.22,1,.36,1]})}
+  if(M&&!calmo){M.animate('.apertura .fascia, .apertura h1, .apertura .lead, .conto-rapido, .nota-a',{opacity:[0,1],transform:['translateY(24px)','none']},{duration:.9,delay:M.stagger(.08,{startDelay:.2}),ease:[.22,1,.36,1]})}
 
   /* ---------------- il conto che scorre ---------------- */
   var L={fatt:$('#l-fatt'),deal:$('#l-deal'),win:$('#l-win'),opp:$('#l-opp'),show:$('#l-show')},R={};

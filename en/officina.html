@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="it" href="https://lorenzoasuni.com/officina.html">
 <link rel="alternate" hreflang="en" href="https://lorenzoasuni.com/en/officina.html">
 <link rel="alternate" hreflang="x-default" href="https://lorenzoasuni.com/officina.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function () {
   /* Misura senza script di terzi: gli eventi vanno all'API del fornitore con una sola richiesta, nessun cookie,
      nessun dato salvato nel browser. Due fornitori pronti, si sceglie con FORNITORE ('plausible' o 'umami'):
@@ -739,6 +742,36 @@ html[data-tema] input,html[data-tema] select,html[data-tema] textarea{border-rad
 html[data-tema] .card,html[data-tema] .es,html[data-tema] .repo,html[data-tema] .materiali a,html[data-tema] .agenda-g li,html[data-tema] .giorni button,
 html[data-tema] .consegne li,html[data-tema] .pc,html[data-tema] .porta,html[data-tema] .situazioni>div,html[data-tema] .strumenti>*,
 html[data-tema] .calc2,html[data-tema] .foglio,html[data-tema] .iscrizione{background:var(--bg2);border-radius:0;box-shadow:inset 0 0 0 1px var(--line)}
+/* Da copiare (03/12, Lorenzo: "migliorare i tagli"): un riquadro con bordo e ombra come i bottoni della home,
+   righe con margini interni e colonne fisse, così nome, descrizione e stato partono alla stessa altezza in ogni riga */
+html[data-tema] .repo{border:1.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;margin-top:22px}
+html[data-tema] .repo li{grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 9.5rem;gap:10px 36px;padding:24px 28px;border-bottom:1px solid var(--line)}
+html[data-tema] .repo li:last-child{border-bottom:0}
+html[data-tema] .repo li:hover{background:color-mix(in srgb,var(--bg3) 45%,var(--bg2))}
+html[data-tema] .top3 li{grid-template-columns:44px minmax(0,15.5rem) minmax(0,1fr)}
+html[data-tema] .repo .nome{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+html[data-tema] .repo .nome a{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+html[data-tema] .repo .nome a:hover{text-decoration-color:var(--giallo)}
+html[data-tema] .repo .dati{font-size:13px;line-height:1.45;margin-top:6px}
+html[data-tema] .repo p{font-size:16px;line-height:1.55;max-width:62ch}
+html[data-tema] .repo p+p{margin-top:8px}
+html[data-tema] .repo .lic{justify-self:end;align-self:start;font-family:var(--titoli);font-weight:600;font-size:13px;letter-spacing:0;
+  border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--bg2)}
+html[data-tema] .repo .lic.pubblico{background:var(--giallo);color:var(--su-acc)}
+html[data-tema] .gruppo-r{margin-top:34px}
+/* riquadri finali di Esempi e Da copiare (03/12, "Anche queste?"): stesso bordo, angoli e ombra, più aria */
+html[data-tema] .uscite{gap:26px;margin:56px 0 84px}
+html[data-tema] .uscite>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 32px 32px;
+  background:var(--bg2);border:1.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink)}
+html[data-tema] .uscite h3{margin:0;font-size:clamp(22px,2.2vw,27px);line-height:1.12}
+html[data-tema] .uscite p{margin:0 0 10px;font-size:16.5px;line-height:1.55;color:var(--muted);max-width:44ch}
+html[data-tema] .uscite .btn{margin-top:auto}
+@media (max-width:760px){html[data-tema] .uscite>div{padding:24px 22px}}
+@media (max-width:860px){
+  html[data-tema] .repo li{grid-template-columns:1fr;gap:10px;padding:20px 18px}
+  html[data-tema] .top3 li{grid-template-columns:34px 1fr}
+  html[data-tema] .repo .lic{justify-self:start}
+}
 html[data-tema] .giorni button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 html[data-tema] .pc-funnel{background:var(--bg3)}
 html[data-tema] .tr-oggi span{background:var(--giallo);color:var(--su-acc)}

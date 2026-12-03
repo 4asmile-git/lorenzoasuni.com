@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Esempi del radar: campagne con un numero, e quanto fidarsi</title>
+<link rel="alternate" hreflang="it" href="https://lorenzoasuni.com/esempi.html">
+<link rel="alternate" hreflang="en" href="https://lorenzoasuni.com/en/esempi.html">
+<link rel="alternate" hreflang="x-default" href="https://lorenzoasuni.com/esempi.html">
 <meta name="description" content="Campagne di altre aziende con il loro numero, il tipo di prova e un voto su 10.">
 <script>(function () {
   /* Misura senza script di terzi: gli eventi vanno all'API del fornitore con una sola richiesta, nessun cookie,
@@ -116,17 +119,40 @@ a{color:inherit}
 .testata-n{position:fixed;inset:0 0 auto;z-index:30;transition:background-color .3s,border-color .3s;border-bottom:1px solid transparent}
 .testata-n.giu{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom-color:var(--line)}
 .testata-n .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--giallo);box-shadow:0 0 0 4px color-mix(in srgb,var(--giallo) 20%,transparent)}
-.voci{display:flex;gap:28px}
-.voci a{text-decoration:none;color:var(--muted);transition:color .2s}
-.voci a:hover{color:var(--ink)}
-.destra{display:flex;gap:10px;align-items:center}
-.tema{border:1px solid var(--line2);background:transparent;color:var(--ink);height:38px;padding:0 12px;cursor:pointer}
+/* testata (02/12, sera): voci al centro, lingua e Cyber accanto, menu a tendina sotto i 1100 px */
+.t-menu{display:flex;align-items:center;gap:26px;flex:1;justify-content:flex-end}
+.voci{display:flex;gap:2px;margin-right:auto;margin-left:28px}
+.voci a{position:relative;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;padding:8px 10px;border-radius:999px;transition:color .2s,background-color .2s}
+.voci a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.voci a[aria-current]{color:var(--ink)}
+.voci a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:var(--giallo)}
+.t-lingue{display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:999px;padding:3px;font-size:12px}
+.t-lingue a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.t-lingue a:hover{color:var(--ink)}
+.t-lingue a[aria-current]{background:var(--ink);color:var(--bg2)}
+.destra{display:flex;gap:10px;align-items:center;margin-left:16px}
+.tema{border:1.5px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink);height:36px;padding:0 14px;cursor:pointer;font-size:12px;transition:border-color .2s}
+.tema:hover{border-color:var(--ink)}
+.t-apri{display:none;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg2);color:var(--ink);height:36px;padding:0 14px;cursor:pointer;font-size:12px}
+.testata-n .bottone{height:38px;padding:0 18px;font-size:14px;white-space:nowrap}
+@media (max-width:1100px){
+  .t-apri{display:inline-flex;align-items:center}
+  .t-menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:18px;padding:16px 18px 24px;background:var(--bg2);border-bottom:1px solid var(--line);box-shadow:0 12px 0 -11px var(--line)}
+  .testata-n.aperta{background:var(--bg2)}
+  .testata-n.aperta .t-menu{display:flex}
+  .voci{flex-direction:column;gap:0;margin:0}
+  .voci a{font-size:22px;font-weight:600;letter-spacing:-.02em;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .voci a:hover{background:none}
+  .voci a[aria-current]::after{left:0;right:auto;width:24px;bottom:8px}
+  .t-lingue{align-self:flex-start;font-size:13px}
+}
 .bottone{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--bg2);font-weight:600;box-shadow:3px 3px 0 var(--ink);transition:box-shadow .18s,background-color .2s,color .2s}
 .bottone:hover{box-shadow:1px 1px 0 var(--ink)}
 .bottone.pieno{background:var(--giallo);border-color:var(--ink);color:var(--su-acc)}
-@media (max-width:860px){.voci{display:none}.destra .bottone{display:none}.testata-n .wrap{padding:0 18px}}
+@media (max-width:860px){.testata-n .wrap{padding:0 18px}.destra{margin-left:0}}
+@media (max-width:480px){.destra .tema{display:none}.destra{gap:6px}.testata-n .bottone{padding:0 12px;font-size:13px;height:34px;box-shadow:2px 2px 0 var(--ink)}.t-apri{height:34px;padding:0 12px}.logo{font-size:15px;gap:8px}}
 
 /* apertura */
 .apertura{position:relative;height:100svh;min-height:640px;overflow:hidden}
@@ -180,7 +206,7 @@ a{color:inherit}
 
 /* numeri a filetto */
 .fila{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.fila .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fila .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
 .fila .c{padding:28px 24px;border-left:1px solid var(--line)}
 .fila .c:first-child{border-left:0;padding-left:0}
 .fila b{display:block;font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
@@ -197,7 +223,7 @@ a{color:inherit}
 .n-loghi .lg{display:block;height:var(--h,24px);aspect-ratio:var(--r);max-width:100%;background:currentColor;-webkit-mask:var(--logo) no-repeat center/contain;mask:var(--logo) no-repeat center/contain}
 @media (max-width:1100px){.n-loghi{grid-template-columns:repeat(4,minmax(0,1fr))}.n-loghi li:nth-child(8n+1){border-left:1px solid var(--line)}.n-loghi li:nth-child(4n+1){border-left:0}}
 @media (max-width:560px){.loghi .wrap{padding-top:36px;padding-bottom:40px}.n-loghi{grid-template-columns:repeat(2,minmax(0,1fr))}.n-loghi li{height:84px}.n-loghi li:nth-child(4n+1){border-left:1px solid var(--line)}.n-loghi li:nth-child(2n+1){border-left:0}}
-@media (max-width:860px){.fila .wrap{grid-template-columns:1fr 1fr}.fila .c:nth-child(3){border-left:0;padding-left:0}.fila .c{border-top:1px solid var(--line)}}
+@media (max-width:620px){.fila .wrap{grid-template-columns:1fr}.fila .c{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fila .c:first-child{border-top:0}}
 
 /* sezioni */
 .sez{padding:clamp(80px,11vw,150px) 0}
@@ -274,7 +300,22 @@ a{color:inherit}
 .firma-n{border-top:1px solid var(--line);overflow:hidden;padding-top:40px}
 .firma-n span{display:block;font-weight:800;letter-spacing:-.065em;line-height:.78;white-space:nowrap;font-size:15vw;color:var(--ink);transform:translateY(8%)}
 .firma-n b{color:var(--acc-t)}
-.piede{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);padding:24px 32px 32px;max-width:1280px;margin:0 auto}
+.piede{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);padding:24px 32px 32px;max-width:1280px;margin:0 auto;font-size:12px;line-height:1.6}
+.piede a{color:var(--muted);text-decoration:none}.piede a:hover{color:var(--ink)}
+/* piede (02/12, sera): invito, tre colonne, poi la firma grande */
+footer{border-top:1px solid var(--line);margin-top:40px}
+.piede-su{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;max-width:1280px;margin:0 auto;padding:64px 32px 56px}
+.p-col{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.p-col a{color:var(--ink);text-decoration:none;font-size:15px;transition:color .2s}
+.p-col a:not(.bottone):hover{color:var(--acc-t);text-decoration:underline;text-decoration-color:var(--giallo);text-underline-offset:4px}
+.p-col p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.p-col .p-h{color:var(--dim);font-size:12px;margin-bottom:6px}
+.p-invito{font-size:clamp(22px,2.2vw,30px)!important;font-weight:700;letter-spacing:-.03em;line-height:1.12!important;color:var(--ink)!important;max-width:20ch}
+.p-azioni{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:18px}
+.p-azioni .bottone{height:46px}
+.p-col .p-mail{font-weight:500;border-bottom:1.5px solid var(--giallo);padding-bottom:2px}
+@media (max-width:960px){.piede-su{grid-template-columns:1fr 1fr;gap:36px 24px}.p-primo{grid-column:1/-1}}
+@media (max-width:560px){.piede-su{padding:44px 18px 40px}.piede{padding:20px 18px 28px}}
 @media (max-width:860px){.tavola{grid-template-columns:1fr}.ventaglio{height:380px}.wrap{padding:0 18px}}
 /* Acqua (02/12): blu notte, corallo e crema; le parole accese restano blu notte con una sottolineatura corallo */
 [data-tema="acqua"] .apertura h1 span{text-decoration:underline;text-decoration-color:var(--giallo);text-decoration-thickness:.1em;text-underline-offset:.14em;text-decoration-skip-ink:none}
@@ -574,7 +615,6 @@ html[data-tema] main{padding-top:68px}
 html[data-tema] header#testata{position:fixed;inset:0 0 auto;z-index:30;background:transparent;border:0;border-bottom:1px solid transparent;height:auto;padding:0;margin:0}
 html[data-tema] header#testata.giu{background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom-color:var(--line)}
 html[data-tema] header#testata nav.voci{display:flex;order:0;width:auto;overflow:visible;border:0;margin:0;padding:0}
-@media (max-width:860px){html[data-tema] header#testata nav.voci{display:none}}
 html[data-tema] footer{padding:0;font-size:inherit;color:inherit;background:transparent;border:0}
 html[data-tema] h1,html[data-tema] h2,html[data-tema] h3{font-family:var(--titoli);letter-spacing:-.035em;text-transform:none}
 html[data-tema] main h1{font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:.96;letter-spacing:-.05em}
@@ -612,8 +652,14 @@ html[data-tema] .parliamo form{background:var(--bg);box-shadow:inset 0 0 0 1px v
 <body>
 <header class="testata-n" id="testata"><div class="wrap">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>Lorenzo Asuni</a>
-  <nav class="voci mono" aria-label="Sezioni"><a href="index.html#conto">Il conto</a><a href="index.html#radar">Il radar</a><a href="officina.html">Officina</a><a href="esempi.html">Esempi</a><a href="repository.html">Da copiare</a><a href="index.html#tavola">Newsletter</a></nav>
-  <div class="destra"><button class="tema mono" id="tema" type="button" aria-label="Cambia tema">Carta</button><a class="bottone mono" href="lavora-con-me.html">Lavora con me</a></div>
+  <div class="t-menu" id="t-menu">
+    <nav class="voci" aria-label="Sezioni"><a href="index.html#conto">Il conto</a><a href="index.html#radar">Il radar</a><a href="officina.html">Officina</a><a href="esempi.html" aria-current="page">Esempi</a><a href="repository.html">Da copiare</a><a href="index.html#tavola">Newsletter</a></nav>
+    <div class="t-lingue mono" aria-label="Lingua e sito cyber"><a data-l="it" href="esempi.html" aria-current="true" lang="it">IT</a><a data-l="en" href="en/esempi.html" hreflang="en" lang="en">EN</a><a href="https://cyber.lorenzoasuni.com/" hreflang="en" lang="en" title="Go-to-market per la cybersecurity, in inglese">Cyber</a></div>
+  </div>
+  <div class="destra"><button class="tema mono" id="tema" type="button" aria-label="Cambia tema">Carta</button><a class="bottone" href="lavora-con-me.html">Lavora con me</a><button class="t-apri mono" id="t-apri" type="button" aria-expanded="false" aria-controls="t-menu">Menu</button></div>
+  <script>(function(){var h=document.getElementById('testata'),b=document.getElementById('t-apri');function chiudi(){h.classList.remove('aperta');b.setAttribute('aria-expanded','false');b.textContent='Menu'}
+    b.addEventListener('click',function(){var o=h.classList.toggle('aperta');b.setAttribute('aria-expanded',o);b.textContent=o?'Chiudi':'Menu'});
+    document.getElementById('t-menu').addEventListener('click',function(e){if(e.target.closest('a'))chiudi()});addEventListener('keydown',function(e){if(e.key==='Escape')chiudi()})})()</script>
 </div></header>
 <main id="contenuto">
   <section class="intro quadretti"><div class="wrap">
@@ -744,8 +790,17 @@ html[data-tema] .parliamo form{background:var(--bg);box-shadow:inset 0 0 0 1px v
 
 
 <footer>
+  <div class="piede-su">
+    <div class="p-col p-primo">
+      <p class="p-invito">Fractional CMO e RevOps per startup e scale up B2B tech.</p>
+      <div class="p-azioni"><a class="bottone pieno" href="lavora-con-me.html">Lavora con me</a></div>
+    </div>
+    <nav class="p-col" aria-label="Il sito"><p class="p-h mono">Il sito</p><a href="index.html#conto">Il conto</a><a href="index.html#radar">Il radar</a><a href="officina.html">Officina</a><a href="esempi.html">Esempi</a><a href="repository.html">Da copiare</a></nav>
+    <nav class="p-col" aria-label="Altrove"><p class="p-h mono">Altrove</p><a href="https://cyber.lorenzoasuni.com/" hreflang="en">Cyber · EN</a><a href="https://lorenzoasuni.substack.com/">A Tavola con Lorenzo</a><a href="https://www.linkedin.com/in/lorenzo-asuni/">LinkedIn</a><a href="https://github.com/4asmile-git">GitHub</a></nav>
+    <div class="p-col"><p class="p-h mono">Società</p><p>4AS MILE S.r.l.<br>Via Renato Prunas 10<br>09126 Cagliari<br>P.IVA 03941490926</p><a class="p-mail" href="mailto:la@lorenzoasuni.com">la@lorenzoasuni.com</a><a href="privacy.html">Privacy</a></div>
+  </div>
   <div class="firma-n" aria-hidden="true"><span id="firma">Lorenzo Asuni<b>.</b></span></div>
-  <div class="piede mono"><span>4AS MILE S.r.l. · Via Renato Prunas 10, 09126 Cagliari · P.IVA 03941490926<br>Nessun cookie di questo sito. Terze parti: il conteggio anonimo delle visite con Umami e, se lo chiedi, il modulo di Substack.</span><nav aria-label="Altre pagine"><a href="officina.html">Officina</a><a href="repository.html">Da copiare</a><a href="esempi.html">Esempi</a><a href="privacy.html">Privacy</a><a href="https://cyber.lorenzoasuni.com/" hreflang="en">Cyber · EN</a><a href="https://github.com/4asmile-git">GitHub</a><a href="mailto:la@lorenzoasuni.com">la@lorenzoasuni.com</a></nav></div>
+  <div class="piede mono"><span>Nessun cookie di questo sito. Terze parti: il conteggio anonimo delle visite con Umami e, se lo chiedi, il modulo di Substack.</span><a href="#top" class="p-su">Torna su ↑</a></div>
 </footer>
 <script>
 (function(){

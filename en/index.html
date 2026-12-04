@@ -172,7 +172,8 @@ a{color:inherit}
 .apertura .fascia b{font-weight:700}
 .apertura .fascia i{width:7px;height:7px;border-radius:50%;background:var(--giallo);flex:none}
 .apertura .fascia{white-space:nowrap;max-width:100%}
-@media (max-width:560px){.apertura .fascia{font-size:12.5px;gap:8px;padding:6px 12px 6px 10px}}
+@media (max-width:560px){.apertura .fascia{font-size:12.5px;gap:8px;padding:6px 12px 6px 10px;white-space:normal;line-height:1.35}.apertura .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.testata .wrap{padding:0 14px}.logo{font-size:14px;gap:7px}.testata .bottone{padding:0 10px;font-size:12px}.t-apri{padding:0 10px;font-size:12px}}
 .apertura .lead{color:var(--muted);max-width:40ch;margin:0;font-size:17px}
 .conto-rapido{display:flex;align-items:stretch;gap:6px;padding:6px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg2);box-shadow:4px 4px 0 var(--ink)}
 .conto-rapido label{display:flex;flex-direction:column;justify-content:center;padding:4px 10px 4px 20px;gap:2px}
@@ -208,8 +209,8 @@ a{color:inherit}
 .etichette .pozzo{position:absolute;display:block;transform:translate(-50%,0);text-align:center;pointer-events:none;color:var(--dim)}.etichette .pozzo::before{display:none}
 .pozzo b{display:block;font-weight:700;font-size:26px;letter-spacing:-.04em;color:var(--acc-t);font-variant-numeric:tabular-nums}
 .pozzo span{color:var(--dim)}
-@media (max-width:860px){.parole{display:none}.scheda{left:18px;right:18px;width:auto;top:76px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);opacity:0;pointer-events:none;transition:opacity .25s}.scheda.attiva{opacity:1;pointer-events:auto}.scheda .s-num{font-size:34px}.scheda .s-testo{font-size:14.5px}.etichette .pozzo{display:none}}
-@media (max-width:860px){.apertura .wrap{grid-template-columns:1fr}.nota-a{text-align:left}.etichette{display:none}.apertura .testo{bottom:40px}}
+@media (max-width:860px){.parole{display:none}.scheda{left:18px;right:18px;width:auto;top:76px;padding:12px 14px;background:var(--bg2);border:1.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);gap:6px;opacity:0;pointer-events:none;transition:opacity .25s}.scheda .s-testo{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.scheda.attiva{opacity:1;pointer-events:auto}.scheda .s-num{font-size:34px}.scheda .s-testo{font-size:14.5px}.etichette .pozzo{display:none}}
+@media (max-width:860px){.apertura .wrap{grid-template-columns:1fr}.nota-a{text-align:left}.etichette{display:none}.apertura{height:auto;min-height:100svh;padding-top:330px;display:flex;flex-direction:column;justify-content:flex-end}.apertura .testo{position:relative;bottom:auto;padding-bottom:56px}}
 
 /* numeri a filetto */
 .fila{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -432,6 +433,40 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
 .n-mail:hover{color:var(--acc-t)}
 .firma span i{display:inline-block;font-style:normal}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Forme (04/12/2026, Lorenzo: "rendere stondato ogni caratteristiche ... uniformandole ai bottoni"): ogni blocco è una
+   cornice come i bottoni, bordo inchiostro da 1,5 px, angoli tondi, ombra netta. 18 px i blocchi, pillola etichette e link, 12 px i campi */
+:root{--r:18px;--r-s:12px;--cornice:1.5px solid var(--ink);--ombra-n:4px 4px 0 var(--ink)}
+.apertura .parola{border-radius:999px}
+@media (min-width:861px){.apertura .scheda{background:var(--bg2);border:var(--cornice);border-radius:var(--r);box-shadow:var(--ombra-n);padding:18px 22px 20px}}
+.fila{border:0;padding:40px 0 12px}
+.fila .wrap{gap:18px}
+.fila .c,.fila .c:first-child{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n);padding:24px 26px}
+.loghi .n-loghi{border:var(--cornice);border-radius:var(--r);overflow:hidden;background:var(--bg2);box-shadow:var(--ombra-n)}
+.loghi .n-loghi li{border-bottom:0;border-top:1px solid var(--line);margin-top:-1px}
+#conto .palco{border:var(--cornice);border-radius:var(--r);overflow:hidden;box-shadow:var(--ombra-n)}
+.n-tre{border:0;gap:18px}
+.n-tre li,.n-tre li:first-child{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n);padding:24px 26px 28px}
+.n-settimana{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n)}
+.n-settimana>:first-child{padding-left:22px}
+.caso{border:var(--cornice);border-radius:var(--r);box-shadow:var(--ombra-n)}
+.caso:hover{border-color:var(--ink)}
+.caso figure{border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0;border-bottom:var(--cornice)}
+.ant-tag{border:1px solid var(--ink);border-radius:999px}
+.ant-testa{border-radius:var(--r-s)}
+#usa .n-usa{border:0;display:grid;gap:14px}
+#usa .n-usa a{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n);padding:24px 28px;transition:transform .2s,box-shadow .2s}
+#usa .n-usa a::before{display:none}
+#usa .n-usa a:hover{padding-left:28px;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.copertina{border:var(--cornice);border-radius:var(--r);box-shadow:var(--ombra-n)}
+.n-foto{border:var(--cornice);border-radius:var(--r);box-shadow:var(--ombra-n)}
+.n-liste{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n);padding:2px 24px}
+.n-liste div:last-child{border-bottom:0}
+.n-tela{border:var(--cornice);border-radius:var(--r);background:var(--bg2);box-shadow:var(--ombra-n);padding:0 18px}
+.n-mail{border:var(--cornice);border-radius:999px;padding:14px 32px 16px;background:var(--bg2);box-shadow:var(--ombra-n);font-size:clamp(22px,3.6vw,48px);transition:transform .2s,box-shadow .2s,color .2s}
+.n-mail:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+@media (max-width:860px){.n-settimana>*,.n-settimana>:nth-child(2n){padding:14px 18px}.n-settimana>:first-child{border-top:0}.n-liste{padding:2px 18px}#usa .n-usa a{padding:20px 20px}}
+@media (max-width:620px){.fila .c,.fila .c:first-child{border:var(--cornice)}.fila{padding-top:28px}}
+@media (max-width:560px){.n-mail{padding:12px 22px 14px;font-size:clamp(18px,5.4vw,26px)}}
 </style>
 </head>
 <body id="top">
@@ -664,10 +699,10 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
      parole:[]}
   ];
   var PASSA=[.8,.5,.25];
-  var cv=$('#imbuto'),cx=cv.getContext('2d'),W,H,DPR,N,P=[],mx=-9999,my=-9999,rot=0,vrot=.0035,tilt=0,tiltT=0,vis=true,attivo=-1,parolaOn=null,mob=false;
+  var cv=$('#imbuto'),cx=cv.getContext('2d'),W,H,DPR,N,P=[],mx=-9999,my=-9999,rot=0,vrot=.0035,tilt=0,tiltT=0,vis=true,attivo=-1,parolaOn=null,mob=false,TT=0;
   var VISTA=.32,F=900;
   function nuovo(p,inizio){p.y=inizio?Math.random():Math.random()*.03;p.t=Math.random()*Math.PI*2;p.v=.0009+Math.random()*.0011;p.perso=0;p.fuori=0;p.passate=0;p.j=(Math.random()-.5)*.08;return p}
-  function geo(){return {cx:mob?W*.5:W*.64,top:mob?H*.15:H*.19,h:mob?H*.34:H*.5,R:mob?Math.min(W*.4,200):Math.min(W*.2,300)}}
+  function geo(){return {cx:mob?W*.5:W*.64,top:mob?78:H*.19,h:mob?Math.max(150,(TT-78)*.66):H*.5,R:mob?Math.min(W*.4,200):Math.min(W*.2,300)}}
   function raggio(y,R){return R*(.07+.93*Math.pow(1-Math.min(y,1),1.5))}
   /* proiezione di un punto del cono (y nel cono, angolo, raggio) sullo schermo */
   function proietta(g,y,a,r,cad){var X=r*Math.cos(a),Z=r*Math.sin(a),Y=g.top+y*g.h+(cad||0);
@@ -688,7 +723,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
     $('#s-et').textContent=par?par.nome.charAt(0).toUpperCase()+par.nome.slice(1):l.nome;$('#s-num').textContent=l.num;
     $('#s-tasso').textContent=par?l.dove+': '+l.num+' '+l.nome.toLowerCase():l.tasso;
     $('#s-testo').textContent=par?par.def:l.testo;$('#s-azione').textContent=l.azione}
-  function misura(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  function misura(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;TT=cv.parentNode.querySelector('.testo').offsetTop;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
     N=W<700?1300:2800;while(P.length<N)P.push(nuovo({},true));P.length=N;costruisci()}
   /* quale livello c'è sotto il puntatore */
   function livelloSotto(g){if(mx<-1000)return -1;var y=(my-g.top)/g.h;if(y<-.06||y>1.32)return -1;
@@ -724,7 +759,7 @@ html.moto .n-passi{position:absolute;width:1px;height:1px;overflow:hidden;clip-p
       o.el.style.opacity=op.toFixed(2);o.el.className='parola '+(dav?'davanti':'dietro')+(parolaOn===o?' on':(o.liv===attivo?' liv-on':''))}
     if(!calmo&&vis)requestAnimationFrame(disegna)}
   var HEXC={};function hex(h){if(HEXC[h])return HEXC[h];var c=h.replace('#','');var v=[parseInt(c.substr(0,2),16),parseInt(c.substr(2,2),16),parseInt(c.substr(4,2),16)].join(',');return HEXC[h]=v}
-  misura();addEventListener('resize',misura);
+  misura();addEventListener('resize',misura);if(document.fonts)document.fonts.ready.then(misura);
   var ap=cv.parentNode;
   ap.addEventListener('pointermove',function(e){var b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;tiltT=((my/H)-.5)*-.6});
   ap.addEventListener('pointerleave',function(){mx=my=-9999;tiltT=0;parolaOn=null});
